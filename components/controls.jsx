@@ -206,10 +206,7 @@ export default function Controls({ name, params, setSize, TYPES, GEO_EDIT }) {
         console.log("no data exists, or given create param", params.get("new"), "maps =", maps)
         const id = Date.now()
         setMapId(`${name}-${id}`)
-
-        const url = new URL(window.location).toString().split("?")[0] + "?id=" + id
-        // console.log("replaced URL to", url)
-        window.history.replaceState(null, '', url)
+        replaceUrlId(id)
 
         setSaveTrigger(p => !p)
         return
@@ -259,7 +256,7 @@ export default function Controls({ name, params, setSize, TYPES, GEO_EDIT }) {
             // console.log("restore session, only one found", key)
             setMapId(key)
             draw.add(data.geojson)
-            router.replace(new URL(window.location).toString() + `?id=${key.split("-")[1]}`)
+            replaceUrlId(key.split("-")[1])
             return
           } else {
             console.log(`need to redirect to /#${name} page since there are multiple`, key)
@@ -273,9 +270,7 @@ export default function Controls({ name, params, setSize, TYPES, GEO_EDIT }) {
           // duplicate of ?new=1 conditional
           const id = Date.now()
           setMapId(`${name}-${id}`)
-          const url = new URL(window.location).toString().split("?")[0] + "?id=" + id
-          // console.log("replaced URL to", url)
-          window.history.replaceState(null, '', url)
+          replaceUrlId(id)
 
           setSaveTrigger(p => !p)
           return
@@ -283,6 +278,14 @@ export default function Controls({ name, params, setSize, TYPES, GEO_EDIT }) {
       }
     })
   }, [draw])
+
+  // keeps other params (z, lng, fixtures...) but drops new, which already did its job
+  function replaceUrlId(id) {
+    const url = new URL(window.location)
+    url.searchParams.delete("new")
+    url.searchParams.set("id", id)
+    window.history.replaceState(null, '', url)
+  }
 
   function s() {
     if (document.querySelector(".unsaved-text")) {

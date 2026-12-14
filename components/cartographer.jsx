@@ -1,11 +1,11 @@
 'use client'
 import { useEffect, useMemo, useState } from 'react'
 import MapComponent from './map'
-import { combineLayers, getConsts, getMaps, isMobile, hardwareCheck, localSet, USER_LOCATION_ID_START, useStore } from '@/lib/utils'
+import { combineLayers, getConsts, getMaps, isMobile, hardwareCheck, localSet, USER_LOCATION_ID_START, useStore, passesFilters } from '@/lib/utils'
 import Map from '@vis.gl/react-maplibre'
 import Controls from './controls.jsx'
 import Editor from './editor'
-import { useSearchParams } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { devFixtures } from '@/lib/devFixtures'
 
 import RBush from 'rbush'
@@ -20,6 +20,7 @@ export default function Cartographer({ name, data: rawData, uuid, remoteConfig, 
   const [groups, setGroups] = useState()
   const [config, setConfig] = useState()
   const params = useSearchParams()
+  const router = useRouter()
   const mobile = isMobile()
   CONFIG.VIEW.zoom = params.get("z") || CONFIG.VIEW.zoom
   CONFIG.VIEW.longitude = params.get("lng") || CONFIG.VIEW.longitude
@@ -41,6 +42,12 @@ export default function Cartographer({ name, data: rawData, uuid, remoteConfig, 
     if ((name === "deltagreen") && process.env.NEXT_PUBLIC_URL !== "http://192.168.0.16:3000" && process.env.NEXT_PUBLIC_URL !== "http://localhost:3000") window.alert(`The ${name} map is still in an unfinished state. Follow on itch.io or GitHub for updates.`)
     hardwareCheck()
   }, [])
+  // a locked map can't be dragged, so drop MapLibre's grab cursor (see global.css)
+  useEffect(() => {
+    document.documentElement.classList.toggle("map-locked", locked)
+    return () => document.documentElement.classList.remove("map-locked")
+  }, [locked])
+
   useEffect(() => {
     // set size
     if (params.get("width") && params.get("height")) {
@@ -98,8 +105,8 @@ export default function Cartographer({ name, data: rawData, uuid, remoteConfig, 
                   }
                 })
               })
-              console.log("redirect to", `/${name}?id=${params.get("uuid")}&hamburger=0&search=0&link=foundry&secret=${params.get("secret")}`)
-              router.replace(`/${name}?id=${params.get("uuid")}&hamburger=0&search=0&link=foundry&secret=${params.get("secret")}`)
+              const filtersParam = params.get("filters") === "0" ? "&filters=0" : ""
+              router.replace(`/${name}?id=${params.get("uuid")}&hamburger=0&search=0&link=foundry&secret=${params.get("secret")}${filtersParam}`)
             }
           })
           .catch(message => {
@@ -157,12 +164,18 @@ export default function Cartographer({ name, data: rawData, uuid, remoteConfig, 
       delete config.VIEW.maxBounds
     }
 
+    // ?filters=0 is the GM view: FILTERS (default hides hidden: "true") is ignored
+    if (params.get("filters") === "0") {
+      config = { ...config, FILTERS: [] }
+    }
+
     setConfig(config)
     // console.log("writing", config)
     // what's better than 2 race conditions...3!
     const index = new RBush()
+    // filtered features stay out of the nearby group, so they don't leak into the drawer
     const features = data.features.filter(f =>
-      f.geometry?.type === "Point" && f.properties.type !== "text"
+      f.geometry?.type === "Point" && f.properties.type !== "text" && passesFilters(f.properties, config.FILTERS)
     ).map(f => ({
       minX: f.geometry.coordinates[0],
       minY: f.geometry.coordinates[1],
@@ -187,8 +200,9 @@ export default function Cartographer({ name, data: rawData, uuid, remoteConfig, 
       <Map
         id="map"
         key={crashed}
-        dragRotate={true}
-        // dragRotate={false}
+        dragRotate={!locked}
+        keyboard={!locked}
+        touchPitch={!locked}
         scrollZoom={!locked}
         touchZoomRotate={!locked}
         pitchWithRotate={!locked}

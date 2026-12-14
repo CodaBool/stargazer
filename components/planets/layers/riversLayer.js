@@ -137,7 +137,7 @@ export function createRiverLayer(lightPos = new Vector2(0.39, 0.7), rotationSpee
     uniforms: {
       light_origin: { value: lightPos },
       pixels: { value: pixels || 100.0 },
-      seed: { value: seed || Math.random() > 0.5 ? Math.random() * 10 : Math.random() * 100 },
+      seed: { value: seed || (Math.random() > 0.5 ? Math.random() * 10 : Math.random() * 100) },
       time_speed: { value: 0.1 },
       river_cutoff: { value: (1 - lavaPercent) || 0.6 },
       rotation: { value: rotation },

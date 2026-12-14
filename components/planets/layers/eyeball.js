@@ -139,7 +139,7 @@ export function createBaseEyeballPlanet(lightPos = new Vector2(0.3, 0.3), lightI
       light_origin: { value: lightPos },
       time_speed: { value: rotationSpeed },
       rotation: { value: rotation },
-      seed: { value: seed || Math.random() > 0.5 ? Math.random() * 10 : Math.random() * 100 },
+      seed: { value: seed || (Math.random() > 0.5 ? Math.random() * 10 : Math.random() * 100) },
       time: { value: 0.0 }
     },
     vertexShader: vertexShader(),

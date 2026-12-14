@@ -143,7 +143,7 @@ export function createStar(lightPos = new Vector2(0.39, 0.7), lightIntensity = 0
       light_origin: { value: lightPos },
       time_speed: { value: rotationSpeed },
       rotation: { value: 0 },
-      seed: { value: seed || Math.random() > 0.5 ? Math.random() * 10 : Math.random() * 100 },
+      seed: { value: seed || (Math.random() > 0.5 ? Math.random() * 10 : Math.random() * 100) },
       time: { value: 0.0 }
     },
     vertexShader: vertexShader(),

@@ -2,6 +2,15 @@
 {
   "version": 8,
   "name": "OSM Liberty",
+  "metadata": {
+    "stargazer:source": "OSM Liberty, downloaded from Maputnik's style gallery (https://maplibre.org/maputnik)",
+    "stargazer:steps": [
+      "Point every vector source at https://tiles.basemaps.cartocdn.com/vector/carto.streets/v1/tiles.json, then rename source-layer values to Carto's OpenMapTiles names (table in lib/maplibreStyles/readme.md)",
+      "Set sprite to https://raw.githubusercontent.com/CodaBool/stargazer/refs/heads/main/public/svg/spritesheet and glyphs to https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf",
+      "Add the terrain_rgb raster-dem source (https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png, encoding terrarium) and a hillshade layer that uses it",
+      "Set building fill-extrusion-opacity to 0.85"
+    ]
+  },
   "sources": {
     "openmaptiles": {
       "type": "vector",

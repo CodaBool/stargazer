@@ -168,7 +168,7 @@ export function createCloudLayer(colors, lightPos = new Vector2(0.39, 0.7), rota
     uniforms: {
       light_origin: { value: lightPos },
       pixels: { value: pixels || 100.0 },
-      seed: { value: seed || Math.random() > 0.5 ? Math.random() * 10 : Math.random() * 100 },
+      seed: { value: seed || (Math.random() > 0.5 ? Math.random() * 10 : Math.random() * 100) },
       time_speed: { value: rotationSpeed },
       base_color: { value: colorPalette[0] },
       outline_color: { value: colorPalette[1] },

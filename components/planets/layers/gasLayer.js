@@ -171,7 +171,7 @@ export function createGasPLayer(lightPos = new Vector2(0.39, 0.7), cloudCover = 
       pixels: { value: pixels || 100.0 },
       rotation: { value: rotation },
       light_origin: { value: lightPos },
-      seed: { value: seed || Math.random() > 0.5 ? Math.random() * 10 : Math.random() * 100 },
+      seed: { value: seed || (Math.random() > 0.5 ? Math.random() * 10 : Math.random() * 100) },
       time: { value: 0.0 }
     },
     vertexShader: vertexShader(),

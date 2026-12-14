@@ -1,6 +1,13 @@
 {
   "version": 8,
   "name": "Satellite",
+  "metadata": {
+    "stargazer:source": "Amazon Location Service standard and satellite map styles (maps.geo.eu-west-1.amazonaws.com)",
+    "stargazer:steps": [
+      "Keep the aws vector and awsImagery raster sources. Tiles need an Amazon Location API key in the ?key= query, so a user may need to supply their own",
+      "Set sprite to our spritesheet. Glyphs stay on Amazon's font server"
+    ]
+  },
   "sources": {
     "aws": {
       "maxzoom": 17,

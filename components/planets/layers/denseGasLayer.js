@@ -195,7 +195,7 @@ export function createDenseGasPlanet(lightPos = new Vector2(0.39, 0.7), rotation
       light_origin: { value: lightPos },
       time_speed: { value: rotationSpeed },
       rotation: { value: Math.random() },
-      seed: { value: seed || Math.random() > 0.5 ? Math.random() * 10 : Math.random() * 100 },
+      seed: { value: seed || (Math.random() > 0.5 ? Math.random() * 10 : Math.random() * 100) },
       time: { value: 0.0 }
     },
     vertexShader: vertexShader(),

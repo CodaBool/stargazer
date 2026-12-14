@@ -164,7 +164,7 @@ export function createStarBlobLayer(rotationSpeed = 0.1, colors, pixels, seed) {
       color: { value: colorPalette[0] },
       time_speed: { value: rotationSpeed },
       rotation: { value: Math.random() },
-      seed: { value: seed || Math.random() > 0.5 ? Math.random() * 10 : Math.random() * 100 },
+      seed: { value: seed || (Math.random() > 0.5 ? Math.random() * 10 : Math.random() * 100) },
       time: { value: 0.0 },
       circle_amount: { value: 3.0 },
       circle_size: { value: 1.5 },

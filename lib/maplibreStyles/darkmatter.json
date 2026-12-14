@@ -2,6 +2,13 @@
 {
   "version": 8,
   "name": "Dark Matter",
+  "metadata": {
+    "stargazer:source": "https://raw.githubusercontent.com/openmaptiles/dark-matter-gl-style/refs/heads/master/style.json",
+    "stargazer:steps": [
+      "Point every vector source at https://tiles.basemaps.cartocdn.com/vector/carto.streets/v1/tiles.json, then rename source-layer values to Carto's OpenMapTiles names (table in lib/maplibreStyles/readme.md)",
+      "Set sprite to https://raw.githubusercontent.com/CodaBool/stargazer/refs/heads/main/public/svg/spritesheet and glyphs to https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf"
+    ]
+  },
   "sources": {
     "openmaptiles": {
       "type": "vector",

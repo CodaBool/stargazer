@@ -7,10 +7,10 @@ import {
   CommandItem,
   CommandList,
 } from "@/components/ui/command"
-import { darkenColor, useStore } from "@/lib/utils.js"
+import { darkenColor, passesFilters, useStore } from "@/lib/utils.js"
 import { useEffect, useRef, useState } from "react"
 
-export default function SearchBar({ map, data, mobile, name, pan, UNIT, STYLES, SEARCH_SIZE }) {
+export default function SearchBar({ map, data, mobile, name, pan, UNIT, STYLES, SEARCH_SIZE, FILTERS }) {
   const [active, setActive] = useState()
   const [previousFeatureId, setPreviousFeatureId] = useState(null)
   const { editorTable } = useStore()
@@ -27,7 +27,8 @@ export default function SearchBar({ map, data, mobile, name, pan, UNIT, STYLES, 
 
     const delay = setTimeout(() => {
       const matches = data.features.filter(d =>
-        d.properties.name?.toLowerCase().includes(query?.toLowerCase())
+        d.properties.name?.toLowerCase().includes(query?.toLowerCase()) &&
+        passesFilters(d.properties, FILTERS)
       )
 
       setResults(matches.slice(0, 50))

@@ -214,7 +214,7 @@ export function Link({ mobile, name, params }) {
   return null
 }
 
-export function Quest({ name, uuid }) {
+export function Quest({ name, uuid, IGNORE_POLY }) {
   const { map } = useMap()
 
   useEffect(() => {
@@ -256,23 +256,27 @@ export function Quest({ name, uuid }) {
     })
     document.body.appendChild(button)
 
+    // one handler, so a point inside a polygon isn't overwritten by that polygon's click
+    const layerPriority = ["location", "polygon-user", "polygon-foreground"]
     function clicked(e) {
-      if (!e.features[0]) return
-      window.questLink = {id: e.features[0].id, properties: e.features[0].properties, type: e.features[0].geometry.type}
-      // console.log("feature", id, e.features[0].properties.name, e.features[0].geometry.type, e.features[0])
-      text.textContent = `${e.features[0].properties.name}`;
+      const layers = layerPriority.filter(l => map.getLayer(l))
+      const hits = map.queryRenderedFeatures(e.point, { layers })
+      const feature = layerPriority
+        .map(l => hits.find(f =>
+          f.layer.id === l &&
+          f.properties.type !== "text" &&
+          !IGNORE_POLY?.includes(f.properties.type)
+        ))
+        .find(Boolean)
+      if (!feature) return
+      window.questLink = { id: feature.id, properties: feature.properties, type: feature.geometry.type }
+      text.textContent = `${feature.properties.name}`
     }
 
-    map.on("click", "location", clicked)
-    // map.on("click", "polygon-background", clicked)
-    map.on("click", "polygon-foreground", clicked)
-    map.on("click", "polygon-user", clicked)
+    map.on("click", clicked)
 
     return () => {
-      map.off("click", "location", clicked)
-      // map.off("click", "polygon-background", clicked)
-      map.off("click", "polygon-foreground", clicked)
-      map.off("click", "polygon-user", clicked)
+      map.off("click", clicked)
     }
 
   }, [map])

@@ -123,6 +123,12 @@
   }
 }
 
+/* locked maps (?locked=1) can't pan or be clicked */
+.map-locked .maplibregl-canvas-container.maplibregl-interactive,
+.map-locked .maplibregl-canvas {
+  cursor: default !important;
+}
+
 /* stops drawer drags from turning into pull-to-refresh on mobile */
 html,
 body {

@@ -141,7 +141,7 @@ export function createDryPlanet(lightPos = new Vector2(0.39, 0.7), colors, rotat
       light_origin: { value: lightPos },
       time_speed: { value: rotationSpeed },
       rotation: { value: rotation },
-      seed: { value: seed || Math.random() > 0.5 ? Math.random() * 10 : Math.random() * 100 },
+      seed: { value: seed || (Math.random() > 0.5 ? Math.random() * 10 : Math.random() * 100) },
       time: { value: 0.0 }
     },
     vertexShader: vertexShader(),

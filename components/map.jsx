@@ -138,7 +138,7 @@ export default function Map({ width, height, locationGroups, data, name, mobile,
   window.setDrawerContent = setDrawerContent
   const userFilters = [
       "all",
-      ...FILTERS.flatMap((obj) =>
+      ...(FILTERS || []).flatMap((obj) =>
         Object.entries(obj).map(([key, value]) => ([
           "any",
           ["!has", key],
@@ -676,11 +676,11 @@ export default function Map({ width, height, locationGroups, data, name, mobile,
           onClick={() => wrapper.easeTo({ pitch: 0, bearing: 0, duration: 300 })}
         />
       </div>}
-      {params.get("search") !== "0" && <SearchBar map={wrapper} name={name} data={data} pan={pan} mobile={mobile} UNIT={UNIT} STYLES={STYLES} SEARCH_SIZE={SEARCH_SIZE} />}
+      {params.get("search") !== "0" && <SearchBar map={wrapper} name={name} data={data} pan={pan} mobile={mobile} UNIT={UNIT} STYLES={STYLES} SEARCH_SIZE={SEARCH_SIZE} FILTERS={FILTERS} />}
       {/* FOUNDRY */}
       {params.get("secret") && <Link width={width} height={height} mobile={mobile} name={name} params={params} />}
       {params.get("calibrate") && <Calibrate width={width} height={height} mobile={mobile} name={name} IS_GALAXY={IS_GALAXY} GRID_DENSITY={GRID_DENSITY} />}
-      {params.get("quest") && <Quest name={name} uuid={uuid} />}
+      {params.get("quest") && <Quest name={name} uuid={uuid} IGNORE_POLY={IGNORE_POLY} />}
       <Debug />
       {(!locked && params.get("tutorial") !== "0" && !devOpen) && <Tutorial name={name} IS_GALAXY={IS_GALAXY} />}
       {!locked && <Drawer {...drawerContent} passedLocationClick={locationClick} params={params} drawerContent={drawerContent} setDrawerContent={setDrawerContent} name={name} IS_GALAXY={IS_GALAXY} GEO_EDIT={GEO_EDIT} VIEW={VIEW} GENERATE_LOCATIONS={GENERATE_LOCATIONS} GRID_DENSITY={GRID_DENSITY || 1} COORD_OFFSET={COORD_OFFSET} SEARCH_SIZE={SEARCH_SIZE} MIN_ZOOM={MIN_ZOOM} MAX_ZOOM={MAX_ZOOM} mobile={mobile} width={width} height={height} />}

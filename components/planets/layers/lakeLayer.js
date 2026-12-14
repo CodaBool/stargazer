@@ -133,7 +133,7 @@ export function createLakeLayer(lightPos = new Vector2(0.39, 0.7), rotationSpeed
     uniforms: {
       pixels: { value: pixels || 100.0 },
       light_origin: { value: lightPos },
-      seed: { value: seed || Math.random() > 0.5 ? Math.random() * 10 : Math.random() * 100 },
+      seed: { value: seed || (Math.random() > 0.5 ? Math.random() * 10 : Math.random() * 100) },
       time_speed: { value: rotationSpeed },
       lake_cutoff: { value: (1 - hydroPercent) || 0.6 },
       rotation: { value: rotation },

@@ -2,7 +2,11 @@
   "version": 8,
   "name": "Watercolor",
   "metadata": {
-    "the original name is Aquarelle": true
+    "stargazer:source": "MapTiler Aquarelle, copied from the style.json response in the network tab of MapTiler's showcase",
+    "stargazer:steps": [
+      "Point every vector source at https://tiles.basemaps.cartocdn.com/vector/carto.streets/v1/tiles.json, then rename source-layer values to Carto's OpenMapTiles names (table in lib/maplibreStyles/readme.md)",
+      "Set sprite to public/sprite/watercolor/combined (Aquarelle's textures merged with ours) and glyphs to the demotiles font server"
+    ]
   },
   "sources": {
     "land": {

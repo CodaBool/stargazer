@@ -165,7 +165,7 @@ export function createStarFlareLayer(rotationSpeed = 0.05, stormWidth = .2, stor
       colorramp: { value: colorSchemeTexture },
       time_speed: { value: rotationSpeed },
       rotation: { value: Math.random() },
-      seed: { value: seed || Math.random() > 0.5 ? Math.random() * 10 : Math.random() * 100 },
+      seed: { value: seed || (Math.random() > 0.5 ? Math.random() * 10 : Math.random() * 100) },
       time: { value: 0.0 },
       storm_width: { value: stormWidth },
       storm_dither_width: { value: stormDitherWidth },

@@ -3,7 +3,11 @@
   "version": 8,
   "name": "Toner",
   "metadata": {
-    "got this from https://github.com/teamapps-org/maplibre-gl-styles": true
+    "stargazer:source": "teamapps-org/maplibre-gl-styles, originally https://raw.githubusercontent.com/openmaptiles/maptiler-toner-gl-style/refs/heads/master/style.json",
+    "stargazer:steps": [
+      "Point every vector source at https://tiles.basemaps.cartocdn.com/vector/carto.streets/v1/tiles.json, then rename source-layer values to Carto's OpenMapTiles names (table in lib/maplibreStyles/readme.md)",
+      "Set sprite to public/sprite/toner/combined (Toner's icons merged with ours) and glyphs to the demotiles font server"
+    ]
   },
   "sources": {
     "openmaptiles": {
