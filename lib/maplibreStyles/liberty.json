@@ -7,7 +7,7 @@
     "stargazer:steps": [
       "Point every vector source at https://tiles.basemaps.cartocdn.com/vector/carto.streets/v1/tiles.json, then rename source-layer values to Carto's OpenMapTiles names (table in lib/maplibreStyles/readme.md)",
       "Set sprite to https://raw.githubusercontent.com/CodaBool/stargazer/refs/heads/main/public/svg/spritesheet and glyphs to https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf",
-      "Add the terrain_rgb raster-dem source (https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png, encoding terrarium) and a hillshade layer that uses it",
+      "Add the terrain_rgb raster-dem source (Mapterhorn, https://tiles.mapterhorn.com/{z}/{x}/{y}.webp, encoding terrarium, tileSize 512, maxzoom 12) and a hillshade layer that uses it. Mapterhorn has no seafloor data, so water sits at 0 m and bridges stay level; the AWS terrarium tiles include bathymetry, which sank bridge decks into the seabed",
       "Set building fill-extrusion-opacity to 0.85"
     ]
   },
@@ -19,11 +19,12 @@
     "terrain_rgb": {
       "type": "raster-dem",
       "tiles": [
-        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
+        "https://tiles.mapterhorn.com/{z}/{x}/{y}.webp"
       ],
-      "tileSize": 256,
-      "maxzoom": 13,
-      "encoding": "terrarium"
+      "tileSize": 512,
+      "maxzoom": 12,
+      "encoding": "terrarium",
+      "attribution": "<a href='https://mapterhorn.com/attribution'>© Mapterhorn</a>"
     }
   },
   "sprite": "https://raw.githubusercontent.com/CodaBool/stargazer/refs/heads/main/public/svg/spritesheet",

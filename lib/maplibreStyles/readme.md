@@ -26,4 +26,4 @@ Each style's top-level `metadata` records where it came from (`stargazer:source`
 
 Carto has no direct equivalent for `pier` or `bridge` polygon layers.
 
-For 3D terrain, add a `raster-dem` source using `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png` with `"encoding": "terrarium"` and a `hillshade` layer on it (see `liberty.json`).
+For 3D terrain, add a `raster-dem` source using Mapterhorn (`https://tiles.mapterhorn.com/{z}/{x}/{y}.webp`, `"encoding": "terrarium"`, `"tileSize": 512`, `"maxzoom": 12`) and a `hillshade` layer on it (see `liberty.json`). Keep `maxzoom` at 12: that is the highest zoom with worldwide land coverage, and MapLibre overzooms it. Open ocean has no tiles past about zoom 5; MapLibre reads those as 0 m. Avoid elevation sources with seafloor data, such as the AWS terrarium tiles: draped roads and water sink into the seabed, so bridges dip into a trench.
